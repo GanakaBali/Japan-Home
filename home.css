@@ -42,3 +42,58 @@
   .home-photo > img { height: clamp(260px, 72vw, 425px); }
   .home-paths { margin-top: 1rem; }
 }
+
+.app-services { padding-block: clamp(2rem, 5vw, 4.5rem); }
+.app-services h2 { font: 500 clamp(1.75rem, 3vw, 2.75rem)/1.12 var(--heading-face); color: var(--pine); margin: 0 0 1.25rem; }
+.app-tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.6rem, 2vw, 1.5rem); }
+.app-tile, .app-gallery {
+  background: #fffefa; color: #233b32; overflow: hidden;
+  border-radius: 16px; border: 1px solid #d9d4c9;
+  box-shadow: 0 3px 10px #283d3210;
+}
+.app-tile { display: flex; flex-direction: column; }
+.app-tile:hover, .app-gallery:hover { border-color: #9bada1; box-shadow: 0 5px 15px #283d321c; }
+.tile-visual { height: clamp(128px, 16vw, 215px); position: relative; overflow: hidden; }
+.tile-photo img, .app-gallery > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile-photo img { object-position: 50% 42%; }
+.tile-visual > span { position: absolute; bottom: .7rem; left: .8rem; background: #fffaf0f5; padding: .18rem .6rem; border-radius: 5px; color: #334539; font: 700 .72rem/1.6 'DM Sans', sans-serif; }
+.tile-info { flex: 1; padding: 1.1rem 3.5rem 1.2rem 1.2rem; position: relative; }
+.tile-info h3 { font: 700 clamp(1.08rem, 2vw, 1.45rem)/1.3 Manrope, sans-serif; margin: 0; letter-spacing: -.03em; }
+.tile-info p { color: #536257; font-size: .9rem; margin: .35rem 0 0; line-height: 1.5; }
+.tile-info i, .app-gallery i { display: grid; place-items: center; background: #edf0e6; border-radius: 50%; width: 30px; height: 30px; }
+.tile-info i { position: absolute; top: 1.05rem; right: 1rem; }
+.tile-info svg, .app-gallery svg { width: 16px; height: 16px; }
+.tile-town { background: linear-gradient(180deg,#e9eee7,#d6e1d5); isolation: isolate; }
+.town-scene { position: absolute; width: 100%; height: 100%; bottom: 0; right: 0; overflow: hidden; }
+.town-sun { position: absolute; width: 2.65em; height: 2.65em; border-radius: 50%; background: #d38e72; top: 10%; right: 18%; }
+.town-hill { position: absolute; inset: 40% -8% -4%; background: #a7baaa; clip-path: polygon(0 70%,24% 30%,36% 50%,59% 5%,80% 49%,91% 28%,100% 36%,100% 100%,0 100%); }
+.town-house { position: absolute; height: 36%; width: 31%; background: #cb997b; bottom: 0; }
+.town-house::before { content: ""; position: absolute; bottom: 100%; left: -12%; width: 124%; height: 45%; background: #505e56; clip-path: polygon(0 100%,21% 0,79% 0,100% 100%); }
+.town-house::after { content: ""; position: absolute; inset: 16% 13% 0; background: repeating-linear-gradient(90deg,#53665e 0 11%,#d0b29b 11% 15%,#53665e 15% 26%,transparent 26% 37%); }
+.house-back { right: 5%; height: 39%; background: #e5cfac; }
+.house-front { right: 35%; bottom: -4%; width: 33%; }
+.town-tree { position: absolute; right: -1%; bottom: -10%; height: 82%; width: 15%; background: #526e5f; clip-path: polygon(50% 0,100% 74%,73% 72%,100% 94%,55% 92%,55% 100%,45% 100%,45% 92%,0 94%,30% 72%,0 74%); }
+.app-gallery { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.app-gallery > img { grid-column: 1/-1; height: clamp(185px, 23vw, 315px); object-position: 50% 45%; }
+.gallery-info { padding: .85rem 1.15rem; display: grid; }
+.gallery-info b { font-size: 1.05rem; }
+.gallery-info > span { font-size: .8rem; color: #526558; }
+.app-gallery i { margin-right: 1rem; }
+.home-dock { display: none; }
+@media (max-width: 660px) {
+  .tile-info { padding: .8rem .8rem .9rem; }
+  .tile-info i { display: none; }
+  .tile-info p { font-size: .8rem; }
+  .tile-visual { height: clamp(94px, 28vw, 156px); }
+  .tile-visual > span { font-size: .62rem; left: .48rem; bottom: .48rem; }
+  .home-page { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .home-dock {
+    position: fixed; z-index: 8; inset: auto 0 0; display: grid; grid-template-columns: repeat(4,1fr);
+    background: #fffdf7; border-top: 1px solid #d3d6cb; box-shadow: 0 -3px 12px #20382d0c;
+    padding: 4px max(6px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+  }
+  .home-dock a { min-height: 50px; display: grid; justify-items: center; align-content: center; gap: 2px; color: #556558; font-size: .68rem; font-weight: 600; }
+  .home-dock a[aria-current] { color: #8e382a; background: #f5e9dd; border-radius: 9px; }
+  .home-dock svg { width: 21px; height: 21px; }
+  .home-page :is(a,button,summary) { scroll-margin-bottom: 78px; }
+}
