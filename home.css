@@ -1,0 +1,44 @@
+/* The home page pairs warm paper and cedar tones with photography from Ōme. */
+.home-page {
+  --cream: #f8f5ed;
+  --pine: #253d34;
+  --orange: #a44834;
+  --radius: 10px;
+  --heading-face: Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+.home-page .brand-mark { border-radius: 5px; background: #963d31; }
+.home-page .topbar { background: #22382f; }
+.home-page .nav { border-bottom: 1px solid #d9d2c4; }
+.home-intro { border-bottom: 1px solid #d9d2c4; }
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2rem, 4.6vw, 4.75rem);
+}
+.home-location { display: flex; align-items: center; gap: .85rem; font: 500 1.05rem var(--heading-face); letter-spacing: .24em; color: #654c3b; }
+.home-location span { background: #a44834; border-radius: 50%; width: 17px; height: 17px; }
+.home-story h1 { margin: 1.4rem 0; color: var(--pine); font: 400 clamp(3.25rem, 5.5vw, 5.8rem)/1.02 var(--heading-face); letter-spacing: -.055em; }
+.home-story p { max-width: 31rem; color: #4e564d; font-size: 1.05rem; line-height: 1.65; }
+.home-paths { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin-top: 1.65rem; }
+.home-paths .btn { border-radius: 4px; padding: .85rem 1.45rem; }
+.home-secondary, .home-house figcaption a { font-weight: 700; text-decoration: underline; text-underline-offset: .35em; }
+.home-house { margin: 0; min-width: 0; }
+.home-photo { position: relative; background: #e8e1d3; overflow: hidden; border-radius: 4px; }
+.home-photo > img { display: block; width: 100%; height: clamp(420px, 35vw, 535px); object-fit: cover; object-position: 50% 62%; }
+.home-contact-sheet { position: absolute; bottom: .85rem; left: .85rem; display: flex; gap: 5px; background: #faf7ee; padding: 5px; border-radius: 3px; }
+.home-contact-sheet button { width: 52px; height: 44px; padding: 2px; background: transparent; border: 2px solid transparent; cursor: pointer; }
+.home-contact-sheet button[aria-pressed="true"] { border-color: #973c2c; }
+.home-contact-sheet img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-house figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding-top: .65rem; color: #565047; font-size: .85rem; }
+.home-page .section h2, .home-page .service-card h3 { font-family: var(--heading-face); font-weight: 500; }
+.home-page .kicker { color: #874031; }
+.home-page :focus-visible { outline: 3px solid #ac4732; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .home-layout { grid-template-columns: 1fr; gap: 1.65rem; padding-block: 1.8rem; }
+  .home-story h1 { font-size: clamp(3rem, 11vw, 4rem); margin: .85rem 0; }
+  .home-story p { font-size: 1rem; }
+  .home-photo > img { height: clamp(260px, 72vw, 425px); }
+  .home-paths { margin-top: 1rem; }
+}
